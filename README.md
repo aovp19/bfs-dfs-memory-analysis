@@ -8,7 +8,7 @@ Repositorio del experimento y análisis desarrollado como parte del curso **ICC-
 
 Este proyecto investiga si el consumo de memoria del algoritmo Breadth-First Search (BFS) crece más rápido que el de Depth-First Search (DFS) conforme aumentan el tamaño y la densidad de un grafo. Los datos fueron generados sintéticamente bajo tres topologías distintas (Erdős–Rényi, Barabási–Albert y jerárquica con factor de ramificación controlado), y el consumo de memoria fue medido con `tracemalloc`.
 
-La inclusión de múltiples topologías responde a un hallazgo del experimento inicial: en grafos aleatorios uniformes (Erdős–Rényi) la diferencia de memoria entre BFS y DFS resultó mínima, lo cual llevó a extender el diseño para evaluar si la estructura jerárquica del grafo —específicamente el factor de ramificación, señalado por Everitt y Hutter (2018) como determinante del comportamiento de ambos algoritmos— es una variable moderadora relevante.
+La inclusión de múltiples topologías responde a un hallazgo del experimento inicial: en grafos aleatorios uniformes (Erdős–Rényi) la diferencia de memoria entre BFS y DFS resultó mínima, lo cual llevó a extender el diseño para evaluar si la estructura jerárquica del grafo, específicamente el factor de ramificación, que es una variable moderadora relevante.
 
 ---
 
@@ -62,16 +62,6 @@ La inclusión de múltiples topologías responde a un hallazgo del experimento i
 **Variables independientes:** topología del grafo, tamaño del grafo, nivel de densidad/parámetro, número de aristas.
 
 **Variables de control:** lenguaje de programación (Python), hardware, implementación de los algoritmos, estructuras de datos utilizadas (`deque` para BFS, `list` para DFS), entorno de ejecución (script standalone) y nodo de inicio del recorrido (nodo 0).
-
----
-
-## Hallazgo principal
-
-El consumo de memoria de BFS respecto a DFS depende fuertemente de la topología del grafo:
-
-- **Erdős–Rényi:** sin diferencia relevante entre BFS y DFS, debido a la ausencia de estructura jerárquica en grafos aleatorios uniformes.
-- **Barabási–Albert:** diferencia moderada y consistente, con BFS siempre por encima de DFS.
-- **Jerárquica:** diferencia extrema, con el ratio BFS/DFS aumentando de ~21–31x con 500 nodos hasta ~150–208x con 5,000 nodos, confirmando que la brecha de memoria entre ambos algoritmos crece conforme aumenta el tamaño del grafo.
 
 ---
 
